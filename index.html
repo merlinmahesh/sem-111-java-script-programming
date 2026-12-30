@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="CiniExplore — Discover movies, web series and animation from every world." />
+  <title>CiniExplore | Discover Every Story</title>
+  <link rel="preconnect" href="https://image.tmdb.org" />
+  <link rel="preconnect" href="https://api.themoviedb.org" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="topbar" id="top">
+    <a class="brand" href="#home" aria-label="CiniExplore home"><span class="brand-mark">C</span><span>Cini<span>Explore</span></span></a>
+    <button class="mobile-menu" id="mobileMenu" aria-label="Open navigation">☰</button>
+    <nav class="nav-links" id="navLinks">
+      <a class="active" href="#home">Home</a><a href="#movies">Movies</a><a href="#series">Web Series</a><a href="#animation">Animation</a><a href="#toprated">Top Rated</a><a href="#watchlist">Watchlist <span id="watchCount" class="watch-count">0</span></a>
+    </nav>
+    <div class="nav-actions"><label class="nav-search"><span>⌕</span><input id="globalSearch" type="search" placeholder="Search titles, people..." autocomplete="off" /><kbd>↵</kbd></label><button class="icon-btn" id="settingsBtn" title="TMDB settings">⚙</button></div>
+  </header>
+
+  <main id="home">
+    <section class="hero" id="hero">
+      <div class="hero-backdrop" id="heroBackdrop"></div><div class="hero-shade"></div>
+      <div class="hero-content"><div class="eyebrow"><span class="live-dot"></span> YOUR GLOBAL CINEMA GUIDE</div><h1 id="heroTitle">Discover your<br/><em>next favourite</em> story.</h1><p id="heroOverview">Explore extraordinary movies, series and animation from around the world.</p><div class="hero-meta" id="heroMeta"><span>✦ Curated for curious viewers</span></div><div class="hero-buttons"><button class="primary-btn" id="heroTrailer">▶ &nbsp; Watch Trailer</button><button class="glass-btn" id="heroDetails">More Details&nbsp; ↗</button></div><div class="hero-dots" id="heroDots"></div></div>
+      <div class="hero-caption">CINEMA WITHOUT BORDERS <span>•</span> CINIEXPLORE ORIGINAL DISCOVERY</div>
+    </section>
+
+    <section class="quick-strip"><div><strong>7</strong><span>Film languages</span></div><i></i><div><strong>∞</strong><span>Stories to discover</span></div><i></i><div><strong>01</strong><span>World of cinema</span></div><p>Discover Every Story. Explore Every World.</p><button class="connect-cta" id="connectTmdb">Connect live movie database ↗</button></section>
+
+    <section class="content-section" id="movies"><div class="section-heading"><div><span class="section-kicker">WHAT THE WORLD IS WATCHING</span><h2>Trending <em>right now</em></h2></div><button class="text-link" data-load="trending">Explore all ↗</button></div><div class="movie-row" id="trendingRow"><div class="loading-line">Loading trending titles...</div></div></section>
+
+    <section class="content-section"><div class="section-heading"><div><span class="section-kicker">THE HIGHEST-RATED STORIES</span><h2>Top rated <em>cinema</em></h2></div><a class="text-link" href="#toprated">Discover more ↗</a></div><div class="movie-row" id="topRatedRow"><div class="loading-line">Loading top rated titles...</div></div></section>
+
+    <section class="language-section"><div class="section-heading"><div><span class="section-kicker">SEVEN LANGUAGES. COUNTLESS WORLDS.</span><h2>Explore by <em>language</em></h2></div></div><div class="language-grid" id="languageGrid">
+      <button class="language-tile tamil" data-language="ta"><span>தமிழ்</span><b>TAMIL CINEMA</b><small>Stories with soul</small></button>
+      <button class="language-tile english" data-language="en"><span>EN</span><b>ENGLISH CINEMA</b><small>Stories without borders</small></button>
+      <button class="language-tile malayalam" data-language="ml"><span>മ</span><b>MALAYALAM CINEMA</b><small>Crafted storytelling</small></button>
+      <button class="language-tile telugu" data-language="te"><span>తె</span><b>TELUGU CINEMA</b><small>Grand experiences</small></button>
+      <button class="language-tile kannada" data-language="kn"><span>ಕ</span><b>KANNADA CINEMA</b><small>Fresh perspectives</small></button>
+      <button class="language-tile korean" data-language="ko"><span>한</span><b>KOREAN CINEMA</b><small>Bold new worlds</small></button>
+      <button class="language-tile hindi" data-language="hi"><span>हि</span><b>HINDI CINEMA</b><small>Stories that connect</small></button>
+    </div></section>
+
+    <section class="content-section language-results" id="languageResults" hidden><div class="section-heading"><div><span class="section-kicker">A WORLD OF LOCAL STORIES</span><h2 id="languageTitle">Tamil <em>spotlight</em></h2></div><button class="text-link" id="closeLanguage">Close ×</button></div><div class="filter-pills"><button class="filter-pill selected" data-sort="popular">Popular</button><button class="filter-pill" data-sort="top_rated">Top rated</button><button class="filter-pill" data-sort="now_playing">Now playing</button><button class="filter-pill" data-sort="upcoming">Upcoming</button></div><div class="movie-grid" id="languageRow"></div><button class="load-more" id="languageMore">Load more titles</button></section>
+
+    <section class="content-section" id="series"><div class="section-heading"><div><span class="section-kicker">BIGGER STORIES, MORE TIME</span><h2>Popular <em>web series</em></h2></div></div><div class="movie-row" id="seriesRow"><div class="loading-line">Loading series...</div></div></section>
+
+    <section class="content-section" id="animation"><div class="section-heading"><div><span class="section-kicker">IMAGINATION HAS NO LIMITS</span><h2>Animation & <em>cartoon world</em></h2></div></div><div class="movie-row" id="animationRow"><div class="loading-line">Loading animation...</div></div></section>
+
+    <section class="content-section" id="toprated"><div class="section-heading"><div><span class="section-kicker">HANDPICKED BY THE NUMBERS</span><h2>Critically loved <em>films</em></h2></div></div><div class="movie-row" id="criticsRow"><div class="loading-line">Loading...</div></div></section>
+
+    <section class="discover-section" id="discover"><div class="discover-copy"><span class="section-kicker">YOUR NEXT DISCOVERY STARTS HERE</span><h2>Find the story<br/>you didn't know<br/><em>you needed.</em></h2><p>Filter thousands of titles by language, genre and release year.</p></div><div class="discover-controls"><label>Search a title<input id="filterSearch" type="search" placeholder="Try a movie or series name" /></label><label>Language<select id="filterLanguage"><option value="">All languages</option><option value="ta">Tamil</option><option value="en">English</option><option value="ml">Malayalam</option><option value="te">Telugu</option><option value="kn">Kannada</option><option value="ko">Korean</option><option value="hi">Hindi</option></select></label><label>Genre<select id="filterGenre"><option value="">All genres</option></select></label><label>Release year<select id="filterYear"><option value="">All years</option><option value="before1980">Before 1980</option><option value="1980-1989">1980–1989</option><option value="1990-1999">1990–1999</option><option value="2000-2009">2000–2009</option><option value="2010-2019">2010–2019</option><option value="2020-2024">2020–2024</option><option value="2025plus">2025 onwards</option></select></label><button class="primary-btn filter-submit" id="applyFilters">Find movies&nbsp; ↗</button></div></section>
+    <section class="content-section results-section" id="searchResults" hidden><div class="section-heading"><div><span class="section-kicker">YOUR SEARCH RESULTS</span><h2 id="resultsTitle">Explore <em>results</em></h2></div><button class="text-link" id="clearResults">Clear ×</button></div><div class="movie-grid" id="resultsGrid"></div><button class="load-more" id="resultsMore">Load more</button></section>
+
+    <section class="content-section watchlist-section" id="watchlist"><div class="section-heading"><div><span class="section-kicker">KEEP YOUR STORIES CLOSE</span><h2>Your <em>watchlist</em></h2></div></div><div class="movie-grid" id="watchlistGrid"><p class="empty-state">Your watchlist is waiting for its first story. Add titles using the bookmark icon on any poster.</p></div></section>
+  </main>
+
+  <footer><a class="brand" href="#home"><span class="brand-mark">C</span><span>Cini<span>Explore</span></span></a><p>Discover Every Story. Explore Every World.</p><small>Movie data and images provided by TMDB. This product uses the TMDB API but is not endorsed or certified by TMDB.</small><a href="#top" class="back-top">Back to top ↑</a></footer>
+
+  <div class="modal-backdrop" id="detailsModal" aria-hidden="true"><div class="details-panel"><button class="modal-close" data-close="detailsModal">×</button><div id="detailsContent"></div></div></div>
+  <div class="modal-backdrop video-backdrop" id="videoModal" aria-hidden="true"><div class="video-panel"><div class="video-top"><div><span class="section-kicker">CINIEXPLORE PLAYER</span><h3 id="videoTitle">Now playing</h3></div><button class="modal-close" data-close="videoModal">×</button></div><div class="video-frame" id="videoFrame"><div class="video-message">Finding the official trailer...</div></div><p class="video-note">Trailer playback is provided through the video's official embedded player. Availability may depend on the video owner and device.</p></div></div>
+  <div class="modal-backdrop settings-backdrop" id="settingsModal" aria-hidden="true"><div class="settings-panel"><button class="modal-close" data-close="settingsModal">×</button><span class="section-kicker">CONNECT YOUR MOVIE DATABASE</span><h2>TMDB <em>settings</em></h2><p>Enter your TMDB API key (v3) to load real posters, ratings, cast, movie details and trailers.</p><label>TMDB API key<input type="password" id="apiKeyInput" placeholder="Paste your TMDB API key" autocomplete="off" /></label><div class="settings-actions"><button class="glass-btn" id="clearApiKey">Clear key</button><button class="primary-btn" id="saveApiKey">Save & connect</button></div><small>Your key is saved only in this browser's local storage. For a public production website, route API requests through a backend and keep credentials in server environment variables.</small><a href="https://www.themoviedb.org/settings/api" target="_blank" rel="noreferrer">Get a TMDB API key ↗</a></div></div>
+  <div class="toast" id="toast"></div>
+  <script src="movies.js"></script>
+  <script src="script.js"></script>
+  <script src="posters.js"></script>
+  <script src="catalog.js"></script>
+</body>
+</html>
